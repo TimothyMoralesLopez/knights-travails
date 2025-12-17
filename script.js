@@ -5,9 +5,7 @@ class Board {
   }
 
   addVertex(myVertex) {
-    if (!this.adjacencyList.has(myVertex)) {
-      this.adjacencyList.set(myVertex, []); 
-    }
+    this.adjacencyList.set(`${myVertex}`, []); 
   }
 
   addEdge(fromVertex, toVertex) {
@@ -34,7 +32,6 @@ class Board {
         }
       }
     }
-    
     return visited; 
   }
 
@@ -42,78 +39,68 @@ class Board {
     return this.adjacencyList.get(myVertex);
   }
 
-  fillBoard(vertices) {
-    if (vertices <= 0 || vertices === null) {
-      throw Error("Invalid number of vertices!");
-    }
-
-    for (let i = 0; i < vertices; i++) {
-
-      this.addVertex(i); 
-
-      switch (i) {
-        case 0:
-          this.addEdge(i, i + 1);
-          this.addEdge(i, i + 8); 
+  fillBoard() {
+    for (let x = 0; x < 8; x++) {
+      for (let y = 0; y < 8; y++) {
+        let coords = `[${x}, ${y}]`;
+        this.addVertex(coords);
+        switch (coords) { 
+        case '[0, 0]':
+          this.addEdge(`[${x}, ${y}]`, `[${x + 1}, ${y}]`);
+          this.addEdge(`[${x}, ${y}]`, `[${x}, ${y + 1}]`); 
           continue;
-        case 7: 
-          this.addEdge(i, i - 1);
-          this.addEdge(i, i + 8);
+        case '[7, 0]': 
+          this.addEdge(`[${x}, ${y}]`, `[${x - 1}, ${y}]`);
+          this.addEdge(`[${x}, ${y}]`, `[${x}, ${y + 1}]`); 
           continue;
-        case 56:
-          this.addEdge(i, i - 8);
-          this.addEdge(i, i + 1);
+        case '[0, 7]':
+          this.addEdge(`[${x}, ${y}]`, `[${x}, ${y - 1}]`);
+          this.addEdge(`[${x}, ${y}]`, `[${x + 1}, ${y}]`); 
           continue;
-        case 63:
-          this.addEdge(i, i - 8);
-          this.addEdge(i, i - 1); 
+        case '[7, 7]':
+          this.addEdge(`[${x}, ${y}]`, `[${x - 1}, ${y}]`);
+          this.addEdge(`[${x}, ${y}]`, `[${x}, ${y - 1}]`); 
           continue;
       }
 
-      if (i >= 57 && i <= 62) {
-        this.addEdge(i, i - 8);
-        this.addEdge(i, i - 1);
-        this.addEdge(i, i + 1);
+      if (x >= 1 && x <= 6 && y === 7) {
+        this.addEdge(`[${x}, ${y}]`, `[${x}, ${y - 1}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x - 1}, ${y}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x + 1}, ${y}]`);
         continue; 
       }
 
-      if (i % 8 === 0 && i !== 0 && i !== 56) {
-        this.addEdge(i, i - 8);
-        this.addEdge(i, i + 1);
-        this.addEdge(i, i + 8);
+      if (x === 0 && y >= 1 && y <= 6) {
+        this.addEdge(`[${x}, ${y}]`, `[${x}, ${y - 1}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x + 1}, ${y}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x}, ${y + 1}]`);
         continue;
       }
 
-      if (i >= 1 && i <= 6) {
-        this.addEdge(i, i - 1);
-        this.addEdge(i, i + 1);
-        this.addEdge(i, i + 8);
+      if (x >= 1 && x <= 6 && y === 0) {
+        this.addEdge(`[${x}, ${y}]`, `[${x - 1}, ${y}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x + 1}, ${y}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x}, ${y + 1}]`);
         continue;
       }
 
-      if (i % 8 === 7 && i !== 7 && i !== 63) {
-        this.addEdge(i, i - 8);
-        this.addEdge(i, i - 1);
-        this.addEdge(i, i + 8);
+      if (x === 7 && y >= 1 && y <= 6) {
+        this.addEdge(`[${x}, ${y}]`, `[${x}, ${y - 1}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x - 1}, ${y}]`);
+        this.addEdge(`[${x}, ${y}]`, `[${x}, ${y + 1}]`);
         continue;
       }
 
-      this.addEdge(i, i - 8);
-      this.addEdge(i, i - 1);
-      this.addEdge(i, i + 1);
-      this.addEdge(i, i + 8);
-    } 
+      this.addEdge(`[${x}, ${y}]`, `[${x}, ${y - 1}]`);
+      this.addEdge(`[${x}, ${y}]`, `[${x - 1}, ${y}]`);
+      this.addEdge(`[${x}, ${y}]`, `[${x + 1}, ${y}]`);
+      this.addEdge(`[${x}, ${y}]`, `[${x}, ${y + 1}]`);
+      }
+    }
   }
 }
 
 const chessBoard = new Board();
-chessBoard.fillBoard(64); 
-console.log(chessBoard.bfs(0));  
+chessBoard.fillBoard(); 
 console.log(chessBoard); 
-
-/*
-chessBoard.addEdge(i, i - 8); //add edge between this square and above square
-chessBoard.addEdge(i, i - 1); //add edge between this square and left square
-chessBoard.addEdge(i, i + 1); //add edge between this square and right square
-chessBoard.addEdge(i, i + 8); //add edge between this square and below square 
-*/ 
+console.log(chessBoard.bfs('[0, 0]')); 
